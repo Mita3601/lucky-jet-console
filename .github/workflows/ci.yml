@@ -15,9 +15,9 @@ jobs:
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.22
           cache: npm
       - name: Installer les dépendances
         run: npm ci
-      - name: Construire l’application
-        run: npm run build
+      - name: Construire pour Vercel
+        run: VERCEL=1 npm run build
