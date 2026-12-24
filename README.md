@@ -28,7 +28,7 @@ L’application est servie sur la route `/`.
 Le plugin Nitro configure la sortie serveur pour Vercel. Aucun `vercel.json` ni dossier de sortie personnalisé n’est nécessaire.
 
 1. Importer `Mita3601/lucky-jet-console` depuis [Vercel](https://vercel.com/new).
-2. Choisir la branche `main` et vérifier que le framework détecté est **TanStack Start**.
+2. Choisir la branche `main` et vérifier que le preset détecté est **Nitro**.
 3. Laisser la commande de build sur `npm run build` et le répertoire de sortie par défaut.
 4. Vérifier que la version Node.js du projet est **22.22 ou supérieure**, puis déployer.
 
