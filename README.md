@@ -1,6 +1,6 @@
 # Lucky Jet Console
 
-Console web autonome de signaux Lucky Jet, construite avec TanStack Start, React 19, Tailwind CSS et Framer Motion. L’application ne nécessite ni backend ni base de données : le signal et le thème sont conservés localement dans le navigateur.
+Console web autonome de signaux Lucky Jet, construite avec TanStack Start, React 19, Tailwind CSS et Framer Motion. L’application ne nécessite ni backend ni base de données : le signal, le thème et l’accord d’utilisation sont conservés localement dans le navigateur. Elle ne demande ni numéro de téléphone ni mot de passe.
 
 ## Prérequis
 
