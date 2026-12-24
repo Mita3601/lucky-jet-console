@@ -1,7 +1,9 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { useActivePlayers } from "../hooks/useActivePlayers";
+import { useConsentGate } from "../hooks/useConsentGate";
 import { useSignalConsole } from "../hooks/useSignalConsole";
 import { useThemeMode } from "../hooks/useThemeMode";
+import { ConsentGate } from "../components/ConsentGate";
 import { Header } from "../components/Header";
 import { SignalScene } from "../components/SignalScene";
 import appCss from "../styles.css?url";
@@ -28,6 +30,7 @@ export const Route = createRootRoute({
 });
 
 function RootDocument() {
+  const consent = useConsentGate();
   const players = useActivePlayers();
   const consoleState = useSignalConsole();
   const { theme, toggleTheme } = useThemeMode();
@@ -40,14 +43,24 @@ function RootDocument() {
       </head>
       <body>
         <div className="app-shell min-h-screen">
-          <Header
-            sessionState={sessionState}
-            players={players}
-            theme={theme}
-            onToggleTheme={toggleTheme}
-          />
-          <SignalScene consoleState={consoleState} />
-          <Outlet />
+          {!consent.isReady ? (
+            <div className="consent-loading" role="status" aria-live="polite">
+              Chargement de la console…
+            </div>
+          ) : consent.hasAccepted ? (
+            <>
+              <Header
+                sessionState={sessionState}
+                players={players}
+                theme={theme}
+                onToggleTheme={toggleTheme}
+              />
+              <SignalScene consoleState={consoleState} />
+              <Outlet />
+            </>
+          ) : (
+            <ConsentGate onAccept={consent.accept} />
+          )}
         </div>
         <Scripts />
       </body>
