@@ -1,0 +1,9 @@
+export const SIGNAL_STORAGE_KEY = "lucky-jet-current-signal";
+export const SIGNAL_DURATION_SECONDS = 128;
+export const TARGET_OFFSET_MS = 3 * 60 * 1000;
+export const PLAYER_COUNT_MIN = 940;
+export const PLAYER_COUNT_MAX = 4200;
+export const INITIAL_PLAYER_COUNT = 2418;
+export const PLAYER_TICK_MS = 1400;
+export const SIGNAL_TICK_MS = 200;
+export const TELEMETRY_CIRCUMFERENCE = 2 * Math.PI * 184;
