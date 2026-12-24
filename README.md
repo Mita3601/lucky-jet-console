@@ -1,6 +1,6 @@
 # Lucky Jet Console
 
-Console web autonome de signaux Lucky Jet, construite avec TanStack Start, React 19, Tailwind CSS et Framer Motion. L’application ne nécessite ni backend ni base de données : le signal, le thème et l’accord d’utilisation sont conservés localement dans le navigateur. Elle ne demande ni numéro de téléphone ni mot de passe.
+Console web de signaux Lucky Jet, construite avec TanStack Start, React 19, Tailwind CSS et Framer Motion. Le signal et le thème sont conservés localement dans le navigateur. L’accès est protégé par un mot de passe vérifié par une route serveur, sans base de données; le cookie de session est signé et inaccessible au JavaScript du navigateur.
 
 ## Prérequis
 
@@ -13,6 +13,8 @@ Console web autonome de signaux Lucky Jet, construite avec TanStack Start, React
 npm ci
 npm run dev
 ```
+
+Pour tester la connexion en local, définir `AUTH_PASSWORD` (12 caractères minimum) et `AUTH_SESSION_SECRET` (32 octets aléatoires minimum) dans un fichier `.env` non versionné. Un modèle est fourni dans `.env.example`.
 
 ## Vérification de production
 
@@ -33,3 +35,12 @@ Le plugin Nitro configure la sortie serveur pour Vercel. Aucun `vercel.json` ni 
 4. Vérifier que la version Node.js du projet est **22.22 ou supérieure**, puis déployer.
 
 Les déploiements suivants sont déclenchés par les nouveaux commits sur GitHub.
+
+### Configuration de la connexion sur Vercel
+
+Dans **Settings → Environment Variables**, définir les variables suivantes pour les environnements Production et Preview, puis redéployer :
+
+- `AUTH_PASSWORD` : un mot de passe unique d’au moins 12 caractères.
+- `AUTH_SESSION_SECRET` : une valeur aléatoire d’au moins 32 octets, par exemple générée avec `openssl rand -base64 48`.
+
+Ne jamais inscrire le vrai mot de passe ou la clé de session dans le dépôt, dans `.env.example` ou dans le code client. La session expire après 12 heures. Une limitation des tentatives est appliquée par instance serveur; pour un déploiement public à grande échelle, la compléter par une règle de limitation de débit au niveau Vercel.

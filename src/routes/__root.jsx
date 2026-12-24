@@ -1,10 +1,10 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { useActivePlayers } from "../hooks/useActivePlayers";
-import { useConsentGate } from "../hooks/useConsentGate";
+import { useAuthSession } from "../hooks/useAuthSession";
 import { useSignalConsole } from "../hooks/useSignalConsole";
 import { useThemeMode } from "../hooks/useThemeMode";
-import { ConsentGate } from "../components/ConsentGate";
 import { Header } from "../components/Header";
+import { LoginGate } from "../components/LoginGate";
 import { SignalScene } from "../components/SignalScene";
 import appCss from "../styles.css?url";
 
@@ -30,7 +30,7 @@ export const Route = createRootRoute({
 });
 
 function RootDocument() {
-  const consent = useConsentGate();
+  const auth = useAuthSession();
   const players = useActivePlayers();
   const consoleState = useSignalConsole();
   const { theme, toggleTheme } = useThemeMode();
@@ -43,23 +43,34 @@ function RootDocument() {
       </head>
       <body>
         <div className="app-shell min-h-screen">
-          {!consent.isReady ? (
-            <div className="consent-loading" role="status" aria-live="polite">
-              Chargement de la console…
+          {auth.status === "checking" ? (
+            <div className="auth-loading" role="status" aria-live="polite">
+              Vérification de l’accès…
             </div>
-          ) : consent.hasAccepted ? (
+          ) : auth.status !== "authenticated" ? (
+            <LoginGate
+              error={auth.error}
+              canRetry={auth.status === "error"}
+              onLogIn={auth.logIn}
+              onRetry={auth.retry}
+            />
+          ) : (
             <>
+              {auth.error ? (
+                <p className="auth-banner" role="alert">
+                  {auth.error}
+                </p>
+              ) : null}
               <Header
                 sessionState={sessionState}
                 players={players}
                 theme={theme}
                 onToggleTheme={toggleTheme}
+                onLogout={auth.logOut}
               />
               <SignalScene consoleState={consoleState} />
               <Outlet />
             </>
-          ) : (
-            <ConsentGate onAccept={consent.accept} />
           )}
         </div>
         <Scripts />
