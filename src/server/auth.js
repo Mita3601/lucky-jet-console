@@ -15,8 +15,8 @@ export function getAuthConfiguration() {
   const password = process.env.AUTH_PASSWORD;
   const secret = process.env.AUTH_SESSION_SECRET;
 
-  if (!password || Array.from(password).length < 12) {
-    return { error: "AUTH_PASSWORD doit contenir au moins 12 caractères." };
+  if (!password || Array.from(password).length < 7) {
+    return { error: "AUTH_PASSWORD doit contenir au moins 7 caractères." };
   }
 
   if (!secret || Buffer.byteLength(secret) < 32) {

@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Pour tester la connexion en local, définir `AUTH_PASSWORD` (12 caractères minimum) et `AUTH_SESSION_SECRET` (32 octets aléatoires minimum) dans un fichier `.env` non versionné. Un modèle est fourni dans `.env.example`.
+Pour tester la connexion en local, définir `AUTH_PASSWORD` (7 caractères minimum; plus long est recommandé) et `AUTH_SESSION_SECRET` (32 octets aléatoires minimum) dans un fichier `.env` non versionné. Un modèle est fourni dans `.env.example`.
 
 ## Vérification de production
 
@@ -40,7 +40,7 @@ Les déploiements suivants sont déclenchés par les nouveaux commits sur GitHub
 
 Dans **Settings → Environment Variables**, définir les variables suivantes pour les environnements Production et Preview, puis redéployer :
 
-- `AUTH_PASSWORD` : un mot de passe unique d’au moins 12 caractères.
+- `AUTH_PASSWORD` : un mot de passe unique d’au moins 7 caractères (un mot de passe plus long reste recommandé).
 - `AUTH_SESSION_SECRET` : une valeur aléatoire d’au moins 32 octets, par exemple générée avec `openssl rand -base64 48`.
 
 Ne jamais inscrire le vrai mot de passe ou la clé de session dans le dépôt, dans `.env.example` ou dans le code client. La session expire après 12 heures. Une limitation des tentatives est appliquée par instance serveur; pour un déploiement public à grande échelle, la compléter par une règle de limitation de débit au niveau Vercel.
