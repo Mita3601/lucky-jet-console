@@ -4,7 +4,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const SESSION_LABELS = {
   ready: "Prêt",
   active: "Session active",
-  expired: "Signal expiré",
+  play: "Jouez maintenant",
 };
 
 export function Header({ sessionState, players, theme, onToggleTheme, onLogout }) {

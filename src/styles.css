@@ -347,11 +347,11 @@ button {
   animation: status-ping 1.8s ease-out infinite;
 }
 
-.session-status-expired {
+.session-status-play {
   color: var(--color-amber);
 }
 
-.session-status-expired .session-dot {
+.session-status-play .session-dot {
   background: var(--color-amber);
 }
 
@@ -414,11 +414,11 @@ button {
   background: var(--color-violet);
 }
 
-.scene-state-expired {
+.scene-state-play {
   color: var(--color-amber);
 }
 
-.scene-state-expired .scene-state-dot {
+.scene-state-play .scene-state-dot {
   background: var(--color-amber);
 }
 

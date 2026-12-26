@@ -7,8 +7,8 @@ import { TelemetryRing } from "./TelemetryRing";
 export function SignalScene({ consoleState }) {
   const prefersReducedMotion = useReducedMotion();
   const { signal, remainingSeconds, isActive, isExpired, progress, createSignal, stopSignal } = consoleState;
-  const sceneState = isActive ? "En cours" : isExpired ? "Expiré" : "En attente";
-  const sessionState = isActive ? "active" : isExpired ? "expired" : "ready";
+  const sceneState = isActive ? "En cours" : isExpired ? "Jouez maintenant" : "En attente";
+  const sessionState = isActive ? "active" : isExpired ? "play" : "ready";
 
   return (
     <main className="page-main">
@@ -52,7 +52,7 @@ export function SignalScene({ consoleState }) {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
           >
-            <img src="/assets/lucky-joe.png" alt="Lucky Joe, pilote Lucky Jet" />
+            <img src="/assets/lucky-joe.png" alt="Petit astronaute en combinaison spatiale" />
           </motion.div>
         </div>
 
