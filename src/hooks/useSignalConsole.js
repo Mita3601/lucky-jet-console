@@ -35,6 +35,25 @@ export function useSignalConsole() {
       ? 1
       : 0;
 
+  const createSignal = useCallback(() => {
+    const createdAt = Date.now();
+    const rawMultiplier = 0.97 / (1 - 0.97 * Math.random());
+    const multiplier = Math.min(99.99, Math.max(1, Math.round(rawMultiplier * 100) / 100));
+    setSignal({
+      id: `${createdAt}-${Math.random().toString(36).slice(2, 9)}`,
+      multiplier,
+      createdAt,
+      targetAt: createdAt + TARGET_OFFSET_MS,
+      endsAt: createdAt + SIGNAL_DURATION_SECONDS * 1000,
+    });
+    setNow(createdAt);
+  }, []);
+
+  const stopSignal = useCallback(() => {
+    setSignal(null);
+    setNow(Date.now());
+  }, []);
+
   useEffect(() => {
     let restored = null;
     try {
@@ -89,25 +108,6 @@ export function useSignalConsole() {
     const timer = window.setTimeout(createSignal, delay);
     return () => window.clearTimeout(timer);
   }, [hydrated, signal, createSignal]);
-
-  const createSignal = useCallback(() => {
-    const createdAt = Date.now();
-    const rawMultiplier = 0.97 / (1 - 0.97 * Math.random());
-    const multiplier = Math.min(99.99, Math.max(1, Math.round(rawMultiplier * 100) / 100));
-    setSignal({
-      id: `${createdAt}-${Math.random().toString(36).slice(2, 9)}`,
-      multiplier,
-      createdAt,
-      targetAt: createdAt + TARGET_OFFSET_MS,
-      endsAt: createdAt + SIGNAL_DURATION_SECONDS * 1000,
-    });
-    setNow(createdAt);
-  }, []);
-
-  const stopSignal = useCallback(() => {
-    setSignal(null);
-    setNow(Date.now());
-  }, []);
 
   return useMemo(
     () => ({
