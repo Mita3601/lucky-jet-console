@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { SIGNAL_DURATION_SECONDS, SIGNAL_STORAGE_KEY, SIGNAL_TICK_MS, TARGET_OFFSET_MS } from "../lib/constants";
+import {
+  NEXT_SIGNAL_DELAY_SECONDS,
+  SIGNAL_DURATION_SECONDS,
+  SIGNAL_STORAGE_KEY,
+  SIGNAL_TICK_MS,
+  TARGET_OFFSET_MS,
+} from "../lib/constants";
 
 function isValidSignal(value) {
   return (
@@ -20,6 +26,9 @@ export function useSignalConsole() {
   const remainingSeconds = signal ? Math.max(0, (signal.endsAt - now) / 1000) : SIGNAL_DURATION_SECONDS;
   const isActive = Boolean(signal && remainingSeconds > 0);
   const isExpired = Boolean(signal && remainingSeconds <= 0);
+  const nextSignalAt = signal ? signal.endsAt + NEXT_SIGNAL_DELAY_SECONDS * 1000 : 0;
+  const cooldownRemainingSeconds = signal ? Math.max(0, (nextSignalAt - now) / 1000) : 0;
+  const isWaiting = Boolean(isExpired && cooldownRemainingSeconds > 0);
   const progress = isActive
     ? 1 - remainingSeconds / SIGNAL_DURATION_SECONDS
     : isExpired
@@ -31,7 +40,10 @@ export function useSignalConsole() {
     try {
       const stored = window.localStorage.getItem(SIGNAL_STORAGE_KEY);
       const parsed = stored ? JSON.parse(stored) : null;
-      if (isValidSignal(parsed) && parsed.endsAt > Date.now()) {
+      if (
+        isValidSignal(parsed) &&
+        parsed.endsAt + NEXT_SIGNAL_DELAY_SECONDS * 1000 > Date.now()
+      ) {
         restored = parsed;
       } else if (stored) {
         window.localStorage.removeItem(SIGNAL_STORAGE_KEY);
@@ -54,7 +66,10 @@ export function useSignalConsole() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      if (signal && signal.endsAt > Date.now()) {
+      if (
+        signal &&
+        signal.endsAt + NEXT_SIGNAL_DELAY_SECONDS * 1000 > Date.now()
+      ) {
         window.localStorage.setItem(SIGNAL_STORAGE_KEY, JSON.stringify(signal));
       } else {
         window.localStorage.removeItem(SIGNAL_STORAGE_KEY);
@@ -65,13 +80,15 @@ export function useSignalConsole() {
   }, [hydrated, signal]);
 
   useEffect(() => {
-    if (!hydrated || !isExpired) return;
-    try {
-      window.localStorage.removeItem(SIGNAL_STORAGE_KEY);
-    } catch (error) {
-      console.error("Impossible de supprimer le signal expiré.", error);
+    if (!hydrated || !signal) return undefined;
+    const delay = signal.endsAt + NEXT_SIGNAL_DELAY_SECONDS * 1000 - Date.now();
+    if (delay <= 0) {
+      createSignal();
+      return undefined;
     }
-  }, [hydrated, isExpired]);
+    const timer = window.setTimeout(createSignal, delay);
+    return () => window.clearTimeout(timer);
+  }, [hydrated, signal, createSignal]);
 
   const createSignal = useCallback(() => {
     const createdAt = Date.now();
@@ -96,12 +113,24 @@ export function useSignalConsole() {
     () => ({
       signal,
       remainingSeconds,
+      cooldownRemainingSeconds,
       isActive,
       isExpired,
+      isWaiting,
       progress,
       createSignal,
       stopSignal,
     }),
-    [signal, remainingSeconds, isActive, isExpired, progress, createSignal, stopSignal],
+    [
+      signal,
+      remainingSeconds,
+      cooldownRemainingSeconds,
+      isActive,
+      isExpired,
+      isWaiting,
+      progress,
+      createSignal,
+      stopSignal,
+    ],
   );
 }

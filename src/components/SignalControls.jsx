@@ -1,8 +1,8 @@
-export function SignalControls({ isActive, onGenerate, onStop }) {
+export function SignalControls({ isActive, isWaiting, onGenerate, onStop }) {
   return (
     <div className="actions">
-      <button className="button-primary" type="button" onClick={onGenerate}>
-        Obtenir le signal
+      <button className="button-primary" type="button" onClick={onGenerate} disabled={isWaiting}>
+        {isWaiting ? "Nouvelle cote en attente" : "Obtenir le signal"}
       </button>
       <button
         className="button-stop"

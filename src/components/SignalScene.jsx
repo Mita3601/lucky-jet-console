@@ -6,9 +6,30 @@ import { TelemetryRing } from "./TelemetryRing";
 
 export function SignalScene({ consoleState }) {
   const prefersReducedMotion = useReducedMotion();
-  const { signal, remainingSeconds, isActive, isExpired, progress, createSignal, stopSignal } = consoleState;
-  const sceneState = isActive ? "En cours" : isExpired ? "Jouez maintenant" : "En attente";
-  const sessionState = isActive ? "active" : isExpired ? "play" : "ready";
+  const {
+    signal,
+    remainingSeconds,
+    cooldownRemainingSeconds,
+    isActive,
+    isExpired,
+    isWaiting,
+    progress,
+    createSignal,
+    stopSignal,
+  } = consoleState;
+  const sceneState = isActive
+    ? "En cours"
+    : isWaiting
+      ? "Nouvelle cote dans"
+      : isExpired
+        ? "Jouez maintenant"
+        : "En attente";
+  const sessionState = isActive ? "active" : isWaiting ? "waiting" : isExpired ? "play" : "ready";
+  const countdown = isWaiting
+    ? cooldownRemainingSeconds
+    : signal
+      ? remainingSeconds
+      : SIGNAL_DURATION_SECONDS;
 
   return (
     <main className="page-main">
@@ -75,9 +96,9 @@ export function SignalScene({ consoleState }) {
           </div>
           <span className="metric-divider" aria-hidden="true" />
           <div className="metric-cell">
-            <span className="metric-label">Décompte</span>
+            <span className="metric-label">{isWaiting ? "Nouvelle cote dans" : "Décompte"}</span>
             <span className={`metric-value ${isActive ? "metric-value-active" : ""}`}>
-              {formatCountdown(signal ? remainingSeconds : SIGNAL_DURATION_SECONDS)}
+              {formatCountdown(countdown)}
             </span>
           </div>
         </div>
@@ -93,7 +114,12 @@ export function SignalScene({ consoleState }) {
           <div className="progress-fill" style={{ width: `${progress * 100}%` }} />
         </div>
 
-        <SignalControls isActive={isActive} onGenerate={createSignal} onStop={stopSignal} />
+        <SignalControls
+          isActive={isActive}
+          isWaiting={isWaiting}
+          onGenerate={createSignal}
+          onStop={stopSignal}
+        />
       </section>
     </main>
   );

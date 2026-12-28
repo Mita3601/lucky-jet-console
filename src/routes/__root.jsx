@@ -34,7 +34,13 @@ function RootDocument() {
   const players = useActivePlayers();
   const consoleState = useSignalConsole();
   const { theme, toggleTheme } = useThemeMode();
-  const sessionState = consoleState.isActive ? "active" : consoleState.isExpired ? "play" : "ready";
+  const sessionState = consoleState.isActive
+    ? "active"
+    : consoleState.isWaiting
+      ? "waiting"
+      : consoleState.isExpired
+        ? "play"
+        : "ready";
 
   return (
     <html lang="fr">

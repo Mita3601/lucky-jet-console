@@ -1,6 +1,6 @@
 # Lucky Jet Console
 
-Console web de signaux Lucky Jet, construite avec TanStack Start, React 19, Tailwind CSS et Framer Motion. Le signal et le thème sont conservés localement dans le navigateur. L’accès est protégé par un mot de passe vérifié par une route serveur, sans base de données; le cookie de session est signé et inaccessible au JavaScript du navigateur.
+Console web de signaux Lucky Jet, construite avec TanStack Start, React 19, Tailwind CSS et Framer Motion. Le signal et le thème sont conservés localement dans le navigateur. Après la fin du décompte d’un signal, la proposition suivante est générée automatiquement après 1 min 30 s. L’accès est protégé par un mot de passe vérifié par une route serveur, sans base de données; le cookie de session est signé et inaccessible au JavaScript du navigateur.
 
 ## Prérequis
 
