@@ -1069,8 +1069,14 @@ a:focus-visible {
   font-size: 12px;
 }
 
+.login-password-field {
+  display: flex;
+  gap: 8px;
+}
+
 .login-password-input {
   width: 100%;
+  min-width: 0;
   min-height: 48px;
   padding: 0 14px;
   border: 1px solid var(--color-line);
@@ -1082,9 +1088,30 @@ a:focus-visible {
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
+.login-password-toggle {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-cell);
+  color: var(--color-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.login-password-toggle:hover {
+  color: var(--color-text);
+}
+
 .login-password-input:focus-visible {
   border-color: var(--color-violet);
   box-shadow: 0 0 0 3px hsl(258 92% 72% / 0.14);
+}
+
+.login-password-toggle:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 3px;
 }
 
 .login-error {

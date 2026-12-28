@@ -20,7 +20,7 @@ export function SignalScene({ consoleState }) {
   const sceneState = isActive
     ? "En cours"
     : isWaiting
-      ? "Nouvelle cote dans"
+      ? "C'est l'heure de miser"
       : isExpired
         ? "Jouez maintenant"
         : "En attente";
@@ -96,7 +96,7 @@ export function SignalScene({ consoleState }) {
           </div>
           <span className="metric-divider" aria-hidden="true" />
           <div className="metric-cell">
-            <span className="metric-label">{isWaiting ? "Nouvelle cote dans" : "Décompte"}</span>
+            <span className="metric-label">Décompte</span>
             <span className={`metric-value ${isActive ? "metric-value-active" : ""}`}>
               {formatCountdown(countdown)}
             </span>

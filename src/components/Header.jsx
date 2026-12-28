@@ -5,7 +5,7 @@ const SESSION_LABELS = {
   ready: "Prêt",
   active: "Session active",
   play: "Jouez maintenant",
-  waiting: "Nouvelle cote en attente",
+  waiting: "Heure de miser",
 };
 
 export function Header({ sessionState, players, theme, onToggleTheme, onLogout }) {

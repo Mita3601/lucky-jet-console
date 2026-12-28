@@ -2,6 +2,7 @@ import { useState } from "react";
 
 export function LoginGate({ error, canRetry, onLogIn, onRetry }) {
   const [password, setPassword] = useState("");
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event) {
@@ -36,19 +37,30 @@ export function LoginGate({ error, canRetry, onLogIn, onRetry }) {
           <label className="login-password-label" htmlFor="login-password">
             Mot de passe
           </label>
-          <input
-            id="login-password"
-            className="login-password-input"
-            type="password"
-            name="password"
-            autoComplete="current-password"
-            autoCapitalize="none"
-            spellCheck="false"
-            required
-            maxLength={1024}
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
+          <div className="login-password-field">
+            <input
+              id="login-password"
+              className="login-password-input"
+              type={isPasswordVisible ? "text" : "password"}
+              name="password"
+              autoComplete="current-password"
+              autoCapitalize="none"
+              spellCheck="false"
+              required
+              maxLength={1024}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+            <button
+              className="login-password-toggle"
+              type="button"
+              aria-controls="login-password"
+              aria-pressed={isPasswordVisible}
+              onClick={() => setIsPasswordVisible((visible) => !visible)}
+            >
+              {isPasswordVisible ? "Masquer" : "Afficher"}
+            </button>
+          </div>
 
           {error ? (
             <p className="login-error" role="alert">
