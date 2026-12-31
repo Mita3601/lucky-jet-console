@@ -116,7 +116,7 @@ export function SignalScene({ consoleState }) {
 
         <SignalControls
           isActive={isActive}
-          isWaiting={isWaiting}
+          canGenerate={!signal}
           onGenerate={createSignal}
           onStop={stopSignal}
         />

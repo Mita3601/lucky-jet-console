@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   NEXT_SIGNAL_DELAY_SECONDS,
   SIGNAL_DURATION_SECONDS,
@@ -23,6 +23,7 @@ export function useSignalConsole() {
   const [signal, setSignal] = useState(null);
   const [now, setNow] = useState(0);
   const [hydrated, setHydrated] = useState(false);
+  const signalRef = useRef(null);
   const remainingSeconds = signal ? Math.max(0, (signal.endsAt - now) / 1000) : SIGNAL_DURATION_SECONDS;
   const isActive = Boolean(signal && remainingSeconds > 0);
   const isExpired = Boolean(signal && remainingSeconds <= 0);
@@ -35,21 +36,29 @@ export function useSignalConsole() {
       ? 1
       : 0;
 
-  const createSignal = useCallback(() => {
+  const generateSignal = useCallback(() => {
     const createdAt = Date.now();
     const rawMultiplier = 0.97 / (1 - 0.97 * Math.random());
     const multiplier = Math.min(99.99, Math.max(1, Math.round(rawMultiplier * 100) / 100));
-    setSignal({
+    const nextSignal = {
       id: `${createdAt}-${Math.random().toString(36).slice(2, 9)}`,
       multiplier,
       createdAt,
       targetAt: createdAt + TARGET_OFFSET_MS,
       endsAt: createdAt + SIGNAL_DURATION_SECONDS * 1000,
-    });
+    };
+    signalRef.current = nextSignal;
+    setSignal(nextSignal);
     setNow(createdAt);
   }, []);
 
+  const createSignal = useCallback(() => {
+    if (signalRef.current) return;
+    generateSignal();
+  }, [generateSignal]);
+
   const stopSignal = useCallback(() => {
+    signalRef.current = null;
     setSignal(null);
     setNow(Date.now());
   }, []);
@@ -71,6 +80,7 @@ export function useSignalConsole() {
       console.error("Impossible de restaurer le signal courant.", error);
     }
 
+    signalRef.current = restored;
     setSignal(restored);
     setNow(Date.now());
     setHydrated(true);
@@ -102,12 +112,12 @@ export function useSignalConsole() {
     if (!hydrated || !signal) return undefined;
     const delay = signal.endsAt + NEXT_SIGNAL_DELAY_SECONDS * 1000 - Date.now();
     if (delay <= 0) {
-      createSignal();
+      generateSignal();
       return undefined;
     }
-    const timer = window.setTimeout(createSignal, delay);
+    const timer = window.setTimeout(generateSignal, delay);
     return () => window.clearTimeout(timer);
-  }, [hydrated, signal, createSignal]);
+  }, [hydrated, signal, generateSignal]);
 
   return useMemo(
     () => ({
